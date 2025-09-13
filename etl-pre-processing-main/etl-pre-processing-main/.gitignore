@@ -1,0 +1,27 @@
+# File kết quả
+results/
+*.html
+*.zip
+*.bam
+*.sam
+*.vcf
+*.log
+
+# Thư mục làm việc (Nextflow tạo ra)
+work/
+
+# Cache và history
+.nextflow*
+*nextflow
+
+# Docker/Singularity
+*.img
+*.sif
+
+# Conda
+conda-env/
+*.tar.bz2
+
+# VSCode hoặc editor khác
+.vscode/
+*.swp

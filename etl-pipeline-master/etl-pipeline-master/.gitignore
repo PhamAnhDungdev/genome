@@ -1,0 +1,114 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+sarek_env/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Sarek service specific directories
+sarek_work/
+sarek_results/
+work/
+results/
+
+# Nextflow
+.nextflow/
+.nextflow.log*
+nextflow.log*
+timeline.html
+report.html
+trace.txt
+dag.dot
+dag.svg
+
+# Downloaded FASTQ files
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Logs
+*.log
+logs/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Test files
+test_*.fastq.gz
+test_results/
+
+# Backup files
+*.bak
+*.backup
+
+# Singularity/Apptainer images
+*.sif
+*.img
+
+# Docker
+docker-compose.override.yml
+
+# AWS credentials (if accidentally created)
+.aws/
+
+# Task management (if using task master)
+tasks/
+scripts/task-complexity-report.json
+
+# Pipeline configuration overrides
+*.config
+conf/local.config
+
+test_output/
+test_output_fixed/
+

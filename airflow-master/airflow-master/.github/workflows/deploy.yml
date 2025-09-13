@@ -1,0 +1,75 @@
+name: Deploy Airflow to Production
+
+on:
+    push:
+        branches: [master]
+    workflow_dispatch:
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup SSH
+              run: |
+                  # Create SSH directory
+                  mkdir -p ~/.ssh
+
+                  # Setup SSH private key
+                  echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+                  chmod 600 ~/.ssh/id_rsa
+
+                  # Setup SSH config
+                  cat >> ~/.ssh/config << EOF
+                  Host production-server
+                    HostName ${{ secrets.HOST }}
+                    User ${{ secrets.USERNAME }}
+                    Port ${{ secrets.PORT || 22 }}
+                    IdentityFile ~/.ssh/id_rsa
+                    StrictHostKeyChecking no
+                    UserKnownHostsFile /dev/null
+                  EOF
+
+                  # Test SSH connection
+                  ssh production-server "echo 'SSH connection successful'"
+
+            - name: Deploy to server
+              run: |
+                  # Transfer deployment script to server
+                  scp scripts/deploy.sh production-server:/tmp/deploy.sh
+
+                  # Execute deployment on server
+                  ssh production-server << 'EOF'
+                    # Set environment variables
+                    export AIRFLOW_PATH="${{ secrets.AIRFLOW_PATH }}"
+                    export REPO_SSH_KEY_PATH="${{ secrets.REPO_SSH_KEY_PATH }}"
+                    export LOG_FILE="/tmp/airflow_deploy_$(date +%Y%m%d_%H%M%S).log"
+                    
+                    # Make script executable
+                    chmod +x /tmp/deploy.sh
+                    
+                    # Run deployment script
+                    /tmp/deploy.sh
+                    
+                    # Cleanup
+                    rm -f /tmp/deploy.sh
+                  EOF
+
+                  echo "Deployment completed!"
+
+            - name: Verify deployment
+              run: |
+                  # Check if Airflow is running
+                  ssh production-server << 'EOF'
+                    echo "=== Airflow Process Status ==="
+                    ps aux | grep -E "(airflow|python)" | grep -v grep || echo "No Airflow processes found"
+                    
+                    echo -e "\n=== Deployment Log Tail ==="
+                    tail -20 /tmp/airflow_deploy_*.log 2>/dev/null || echo "No deployment log found"
+                    
+                    echo -e "\n=== Testing Airflow Health ==="
+                    timeout 30 curl -s http://localhost:8080/health || echo "Health check failed or webserver not ready"
+                  EOF

@@ -1,0 +1,48 @@
+name: Deploy Airflow (Alternative)
+
+on:
+    workflow_dispatch:
+    # Uncomment to enable automatic deployment
+    # push:
+    #   branches: [ master ]
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup SSH Agent
+              uses: webfactory/ssh-agent@v0.9.0
+              with:
+                  ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+            - name: Add server to known hosts
+              run: |
+                  ssh-keyscan -H ${{ secrets.HOST }} >> ~/.ssh/known_hosts
+
+            - name: Transfer deployment script
+              run: |
+                  scp -P ${{ secrets.PORT || 22 }} scripts/deploy.sh ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/tmp/deploy.sh
+
+            - name: Execute deployment
+              run: |
+                  ssh -p ${{ secrets.PORT || 22 }} ${{ secrets.USERNAME }}@${{ secrets.HOST }} << 'EOF'
+                    # Set environment variables
+                    export AIRFLOW_PATH="${{ secrets.AIRFLOW_PATH }}"
+                    export REPO_SSH_KEY_PATH="${{ secrets.REPO_SSH_KEY_PATH }}"
+                    export LOG_FILE="/tmp/airflow_deploy_$(date +%Y%m%d_%H%M%S).log"
+                    
+                    # Make script executable and run
+                    chmod +x /tmp/deploy.sh
+                    /tmp/deploy.sh
+                    
+                    # Show deployment status
+                    echo "=== Final Status ==="
+                    ps aux | grep -E "(airflow|python)" | grep -v grep || echo "No Airflow processes found"
+                    
+                    # Cleanup
+                    rm -f /tmp/deploy.sh
+                  EOF

@@ -1,0 +1,5 @@
+{
+  "reads": "data/fastq/*.fastq.gz",
+  "reference": "data/ref/*.fasta",
+  "outdir": "results"
+}

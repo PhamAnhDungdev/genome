@@ -1,0 +1,52 @@
+{
+  "paired_end_example": {
+    "analysis_id": "paired_end_001",
+    "patient_id": "PATIENT_001",
+    "sample_name": "sample_001",
+    "sex": "XX",
+    "status": 0,
+    "lane": "L1",
+    "fastq_1_url": "https://your-bucket.s3.amazonaws.com/sample_001_R1.fastq.gz",
+    "fastq_2_url": "https://your-bucket.s3.amazonaws.com/sample_001_R2.fastq.gz",
+    "genome": "GATK.GRCh38",
+    "email": "user@example.com"
+  },
+  
+  "single_end_example": {
+    "analysis_id": "single_end_001", 
+    "patient_id": "PATIENT_002",
+    "sample_name": "sample_002",
+    "sex": "XY",
+    "status": 0,
+    "lane": "L1",
+    "fastq_1_url": "https://your-bucket.s3.amazonaws.com/sample_002_R1.fastq.gz",
+    "fastq_2_url": null,
+    "genome": "GATK.GRCh38",
+    "email": "user@example.com"
+  },
+
+  "tumor_sample_example": {
+    "analysis_id": "tumor_001",
+    "patient_id": "PATIENT_003", 
+    "sample_name": "tumor_sample_001",
+    "sex": "XX",
+    "status": 1,
+    "lane": "L1",
+    "fastq_1_url": "https://your-bucket.s3.amazonaws.com/tumor_R1.fastq.gz",
+    "fastq_2_url": "https://your-bucket.s3.amazonaws.com/tumor_R2.fastq.gz",
+    "genome": "GATK.GRCh38",
+    "email": "user@example.com"
+  },
+
+  "single_fastq_example": {
+    "analysis_id": "single_fastq_001",
+    "patient_id": "PATIENT_004",
+    "sample_name": "single_sample_001",
+    "sex": "XY",
+    "status": 0,
+    "lane": "L1",
+    "fastq_url": "https://your-bucket.s3.amazonaws.com/single_sample_001.fastq.gz",
+    "genome": "GATK.GRCh38",
+    "email": "user@example.com"
+  }
+} 
